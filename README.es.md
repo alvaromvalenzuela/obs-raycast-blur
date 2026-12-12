@@ -8,12 +8,15 @@ El filtro sigue las ventanas visibles de Raycast en una captura de pantalla y de
 
 1. Guarda `raycast.lua` y `raycast.effect` juntos en una carpeta permanente.
 2. En **OBS → Herramientas → Scripts**, pulsa **+** y selecciona `raycast.lua`.
-3. Abre **Filtros** en la fuente **Captura de pantalla** del monitor donde utilizas Raycast. En **Filtros de efecto**, añade **Privacidad de Raycast**. Colócalo antes de cualquier filtro que recorte o cambie las dimensiones de la imagen. Puedes escalar o mover la fuente dentro de la escena.
-4. Si capturas el monitor principal, deja **Origen X** y **Origen Y** en cero. En otro monitor, introduce su posición en píxeles físicos en el escritorio de Windows. El registro de OBS muestra la posición como `pos={x, y}` junto al nombre de cada monitor. Añade el filtro a cada fuente de captura independiente que quieras proteger.
+3. Abre **Filtros** en la fuente **Captura de pantalla** del monitor donde utilizas Raycast. En **Filtros de efecto**, añade **Raycast Privacy**. Colócalo antes de cualquier filtro que recorte o cambie las dimensiones de la imagen. Puedes escalar o mover la fuente dentro de la escena.
+4. Si capturas el monitor principal, deja **Monitor X Origin (physical pixels)** y **Monitor Y Origin (physical pixels)** en cero. En otro monitor, introduce su posición en píxeles físicos en el escritorio de Windows. El registro de OBS muestra la posición como `pos={x, y}` junto al nombre de cada monitor. Añade el filtro a cada fuente de captura independiente que quieras proteger.
 
 ## Ajuste y comprobación
 
-Abre Raycast con una búsqueda de prueba y revisa la vista previa de OBS. Ajusta **Franja superior visible** hasta que la máscara empiece justo debajo del buscador. El valor inicial es de 56 píxeles al 100 % de escala. Usa cero para cubrir también lo que escribes. Ajusta **Radio de desenfoque** según el tamaño de letra de tus resultados.
+Abre Raycast con una búsqueda de prueba y revisa la vista previa de OBS. El filtro muestra sus ajustes en inglés incluso si usas OBS en español.
+
+- **Visible Header Height (px at 100% scaling)** controla la altura de la franja visible sobre el desenfoque. El valor inicial es de 56 píxeles al 100 % de escala. Auméntalo si el desenfoque corta el texto del buscador. Ponlo a cero para ocultar también lo que escribes.
+- **Blur Radius (px at 100% scaling)** controla la intensidad del desenfoque. Auméntalo si todavía puedes leer los resultados.
 
 Graba una prueba con datos ficticios. Abre Raycast, cambia la búsqueda y ciérralo varias veces. Revisa el vídeo fotograma a fotograma durante las transiciones. El filtro conserva la última máscara durante unos 150 ms al cerrar para cubrir fotogramas de captura retrasados. La detección de ventanas y la captura de imagen tienen tiempos independientes y algún fotograma podría mostrar contenido legible, especialmente durante aperturas y movimientos.
 

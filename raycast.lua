@@ -74,16 +74,7 @@ local function poll(seconds)
 end
 require("jit").off(poll, true)
 
-local spanish = obs.obs_get_locale():sub(1, 2) == "es"
-local labels = spanish and {
-    name = "Privacidad de Raycast",
-    header = "Franja superior visible (px a 100 %)",
-    radius = "Radio de desenfoque (px a 100 %)",
-    origin_x = "Origen X del monitor (px físicos)",
-    origin_y = "Origen Y del monitor (px físicos)",
-    description = "Añade Privacidad de Raycast a los filtros de una captura de pantalla. Ajusta la franja visible desde las propiedades del filtro.",
-    load_error = "No se pudo cargar raycast.effect",
-} or {
+local labels = {
     name = "Raycast Privacy",
     header = "Visible Header Height (px at 100% scaling)",
     radius = "Blur Radius (px at 100% scaling)",
