@@ -1,18 +1,23 @@
-# Privacidad de Raycast para OBS en Windows
+**English** · [Español](README.es.md)
 
-El filtro sigue las ventanas visibles de Raycast en una captura de pantalla y desenfoca los resultados. El buscador queda visible y puedes seguir leyendo los resultados en el escritorio. El filtro actúa en la vista previa y en todas las salidas de OBS que utilicen esa fuente, incluidas grabaciones y emisiones.
+# OBS Raycast Blur for Windows
 
-## Instalación
+This OBS Studio filter blurs Raycast search results in your recordings, streams, and OBS preview. You can still read the results on your desktop. By default, viewers can see what you type in the search bar.
 
-1. Guarda `raycast.lua` y `raycast.effect` juntos en una carpeta permanente.
-2. En **OBS → Herramientas → Scripts**, pulsa **+** y selecciona `raycast.lua`.
-3. Abre **Filtros** en la fuente **Captura de pantalla** del monitor donde utilizas Raycast. En **Filtros de efecto**, añade **Privacidad de Raycast**. Colócalo antes de cualquier filtro que recorte o cambie las dimensiones de la imagen. Puedes escalar o mover la fuente dentro de la escena.
-4. Si capturas el monitor principal, deja **Origen X** y **Origen Y** en cero. En otro monitor, introduce su posición en píxeles físicos en el escritorio de Windows. El registro de OBS muestra la posición como `pos={x, y}` junto al nombre de cada monitor. Añade el filtro a cada fuente de captura independiente que quieras proteger.
+## Installation
 
-## Ajuste y comprobación
+1. Save `raycast.lua` and `raycast.effect` together in a permanent folder.
+2. In OBS, open **Tools → Scripts**, click **+**, and select `raycast.lua`.
+3. Right-click the **Display Capture** source for the monitor where you use Raycast and open **Filters**. Under **Effect Filters**, add **Privacidad de Raycast**. Place it before any filters that crop or resize the image. You can still move or scale the source in your scene.
+4. For the primary monitor, leave **Origen X** and **Origen Y** at zero. For another monitor, enter its position in physical pixels on the Windows desktop. The OBS log lists `pos={x, y}` next to each monitor name. Add the filter to each separate Display Capture source you want to protect.
 
-Abre Raycast con una búsqueda de prueba y revisa la vista previa de OBS. Ajusta **Franja superior visible** hasta que la máscara empiece justo debajo del buscador. El valor inicial es de 56 píxeles al 100 % de escala. Usa cero para cubrir también lo que escribes. Ajusta **Radio de desenfoque** según el tamaño de letra de tus resultados.
+## Adjust and test the blur
 
-Graba una prueba con datos ficticios. Abre Raycast, cambia la búsqueda y ciérralo varias veces. Revisa el vídeo fotograma a fotograma durante las transiciones. El filtro conserva la última máscara durante unos 150 ms al cerrar para cubrir fotogramas de captura retrasados. La detección de ventanas y la captura de imagen tienen tiempos independientes y algún fotograma podría mostrar contenido legible, especialmente durante aperturas y movimientos.
+Open Raycast and try a sample search while watching the OBS preview. The filter controls use Spanish labels.
 
-Diseñado para captura de pantalla SDR en Windows de 64 bits. La detección usa las ventanas visibles de Raycast.exe y sus límites en pantalla. El desenfoque reduce la legibilidad y el tamaño y contraste de los elementos afectan al resultado.
+- **Franja superior visible** controls how much of the window stays visible above the blur. Start with the default of 56 pixels at 100% display scaling. Increase it if the blur cuts into the search bar. Set it to zero to blur your query too.
+- **Radio de desenfoque** controls the blur radius. Adjust it to suit the text size in your results.
+
+Make a test recording with sample data. Open Raycast, change the query, and close it several times. Review the transitions frame by frame. The filter keeps the blur in place for about 150 ms after Raycast closes to cover delayed frames. Window detection and screen capture run independently, so some frames may show readable content, especially when the window opens or moves.
+
+The filter is designed for SDR display capture on 64-bit Windows. It tracks the on-screen bounds of visible `Raycast.exe` windows. How much the blur obscures depends on the size and contrast of the content.
