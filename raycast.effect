@@ -1,0 +1,44 @@
+uniform float4x4 ViewProj;
+uniform texture2d image;
+uniform float4 bounds;
+uniform float2 sample_step;
+
+sampler_state linear_sampler {
+    Filter = Linear;
+    AddressU = Clamp;
+    AddressV = Clamp;
+};
+
+struct Vertex {
+    float4 pos : POSITION;
+    float2 uv : TEXCOORD0;
+};
+
+Vertex VSDefault(Vertex v)
+{
+    v.pos = mul(float4(v.pos.xyz, 1.0), ViewProj);
+    return v;
+}
+
+float4 PSBlur(Vertex v) : TARGET
+{
+    if (v.uv.x < bounds.x || v.uv.y < bounds.y || v.uv.x >= bounds.z || v.uv.y >= bounds.w)
+        return image.Sample(linear_sampler, v.uv);
+
+    float4 sum = float4(0.0, 0.0, 0.0, 0.0);
+    for (int y = -4; y <= 4; y++) {
+        for (int x = -4; x <= 4; x++) {
+            float weight = (5 - abs(x)) * (5 - abs(y));
+            float2 uv = clamp(v.uv + float2(x, y) * sample_step, bounds.xy, bounds.zw);
+            sum += weight * image.Sample(linear_sampler, uv);
+        }
+    }
+    return sum / 625.0;
+}
+
+technique Draw {
+    pass {
+        vertex_shader = VSDefault(v);
+        pixel_shader = PSBlur(v);
+    }
+}
