@@ -74,10 +74,29 @@ local function poll(seconds)
 end
 require("jit").off(poll, true)
 
+local spanish = obs.obs_get_locale():sub(1, 2) == "es"
+local labels = spanish and {
+    name = "Privacidad de Raycast",
+    header = "Franja superior visible (px a 100 %)",
+    radius = "Radio de desenfoque (px a 100 %)",
+    origin_x = "Origen X del monitor (px físicos)",
+    origin_y = "Origen Y del monitor (px físicos)",
+    description = "Añade Privacidad de Raycast a los filtros de una captura de pantalla. Ajusta la franja visible desde las propiedades del filtro.",
+    load_error = "No se pudo cargar raycast.effect",
+} or {
+    name = "Raycast Privacy",
+    header = "Visible Header Height (px at 100% scaling)",
+    radius = "Blur Radius (px at 100% scaling)",
+    origin_x = "Monitor X Origin (physical pixels)",
+    origin_y = "Monitor Y Origin (physical pixels)",
+    description = "Add Raycast Privacy to a Display Capture source under Effect Filters. Adjust Visible Header Height in the filter properties.",
+    load_error = "Could not load raycast.effect",
+}
+
 local filter = {
     id = "raycast_results_blur", type = obs.OBS_SOURCE_TYPE_FILTER,
     output_flags = obs.OBS_SOURCE_VIDEO,
-    get_name = function() return "Privacidad de Raycast" end
+    get_name = function() return labels.name end
 }
 
 local default_header = 56
@@ -89,10 +108,10 @@ end
 
 function filter.get_properties()
     local p = obs.obs_properties_create()
-    obs.obs_properties_add_int_slider(p, "header", "Franja superior visible (px a 100 %)", 0, 120, 1)
-    obs.obs_properties_add_int_slider(p, "radius", "Radio de desenfoque (px a 100 %)", 8, 80, 1)
-    obs.obs_properties_add_int(p, "origin_x", "Origen X del monitor (px físicos)", -65536, 65536, 1)
-    obs.obs_properties_add_int(p, "origin_y", "Origen Y del monitor (px físicos)", -65536, 65536, 1)
+    obs.obs_properties_add_int_slider(p, "header", labels.header, 0, 120, 1)
+    obs.obs_properties_add_int_slider(p, "radius", labels.radius, 8, 80, 1)
+    obs.obs_properties_add_int(p, "origin_x", labels.origin_x, -65536, 65536, 1)
+    obs.obs_properties_add_int(p, "origin_y", labels.origin_y, -65536, 65536, 1)
     return p
 end
 
@@ -118,7 +137,7 @@ function filter.create(settings, source)
         d.step_param = obs.gs_effect_get_param_by_name(d.effect, "sample_step")
     end
     obs.obs_leave_graphics()
-    if not d.effect then error("No se pudo cargar raycast.effect") end
+    if not d.effect then error(labels.load_error) end
     filter.update(d, settings)
     return d
 end
@@ -180,6 +199,6 @@ function filter.video_render(d)
 end
 
 function script_description()
-    return "Añade Privacidad de Raycast a los filtros de una captura de pantalla. Ajusta la franja visible desde las propiedades del filtro."
+    return labels.description
 end
 obs.obs_register_source(filter)

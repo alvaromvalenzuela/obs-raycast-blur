@@ -8,15 +8,15 @@ This OBS Studio filter blurs Raycast search results in your recordings, streams,
 
 1. Save `raycast.lua` and `raycast.effect` together in a permanent folder.
 2. In OBS, open **Tools → Scripts**, click **+**, and select `raycast.lua`.
-3. Right-click the **Display Capture** source for the monitor where you use Raycast and open **Filters**. Under **Effect Filters**, add **Privacidad de Raycast**. Place it before any filters that crop or resize the image. You can still move or scale the source in your scene.
-4. For the primary monitor, leave **Origen X** and **Origen Y** at zero. For another monitor, enter its position in physical pixels on the Windows desktop. The OBS log lists `pos={x, y}` next to each monitor name. Add the filter to each separate Display Capture source you want to protect.
+3. Right-click the **Display Capture** source for the monitor where you use Raycast and open **Filters**. Under **Effect Filters**, add **Raycast Privacy**. Place it before any filters that crop or resize the image. You can still move or scale the source in your scene.
+4. For the primary monitor, leave **Monitor X Origin (physical pixels)** and **Monitor Y Origin (physical pixels)** at zero. For another monitor, enter its position in physical pixels on the Windows desktop. The OBS log lists `pos={x, y}` next to each monitor name. Add the filter to each separate Display Capture source you want to protect.
 
 ## Adjust and test the blur
 
-Open Raycast and try a sample search while watching the OBS preview. The filter controls use Spanish labels.
+Open Raycast and try a sample search while watching the OBS preview.
 
-- **Franja superior visible** controls how much of the window stays visible above the blur. Start with the default of 56 pixels at 100% display scaling. Increase it if the blur cuts into the search bar. Set it to zero to blur your query too.
-- **Radio de desenfoque** controls the blur radius. Adjust it to suit the text size in your results.
+- **Visible Header Height (px at 100% scaling)** controls how much of the window stays visible above the blur. Start with the default of 56 pixels at 100% display scaling. Increase it if the blur cuts into the search bar. Set it to zero to blur your query too.
+- **Blur Radius (px at 100% scaling)** sets the strength of the blur. Increase it if you can still read the results.
 
 Make a test recording with sample data. Open Raycast, change the query, and close it several times. Review the transitions frame by frame. The filter keeps the blur in place for about 150 ms after Raycast closes to cover delayed frames. Window detection and screen capture run independently, so some frames may show readable content, especially when the window opens or moves.
 
