@@ -4,6 +4,10 @@
 
 This OBS Studio filter blurs Raycast search results in your recordings, streams, and OBS preview. You can still read the results on your desktop. By default, viewers can see what you type in the search bar.
 
+## Demo
+
+https://github.com/user-attachments/assets/9d6589b4-8845-484d-acf2-6b7c71e0b26e
+
 ## Installation
 
 1. Save `raycast.lua` and `raycast.effect` together in a permanent folder.

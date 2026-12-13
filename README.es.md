@@ -4,6 +4,10 @@
 
 El filtro sigue las ventanas visibles de Raycast en una captura de pantalla y desenfoca los resultados. El buscador queda visible y puedes seguir leyendo los resultados en el escritorio. El filtro actúa en la vista previa y en todas las salidas de OBS que utilicen esa fuente, incluidas grabaciones y emisiones.
 
+## Demostración
+
+https://github.com/user-attachments/assets/9d6589b4-8845-484d-acf2-6b7c71e0b26e
+
 ## Instalación
 
 1. Guarda `raycast.lua` y `raycast.effect` juntos en una carpeta permanente.
