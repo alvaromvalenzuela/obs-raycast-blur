@@ -25,3 +25,7 @@ Abre Raycast con una búsqueda de prueba y revisa la vista previa de OBS. El fil
 Graba una prueba con datos ficticios. Abre Raycast, cambia la búsqueda y ciérralo varias veces. Revisa el vídeo fotograma a fotograma durante las transiciones. El filtro conserva la última máscara durante unos 150 ms al cerrar para cubrir fotogramas de captura retrasados. La detección de ventanas y la captura de imagen tienen tiempos independientes y algún fotograma podría mostrar contenido legible, especialmente durante aperturas y movimientos.
 
 Diseñado para captura de pantalla SDR en Windows de 64 bits. La detección usa las ventanas visibles de Raycast.exe y sus límites en pantalla. El desenfoque reduce la legibilidad y el tamaño y contraste de los elementos afectan al resultado.
+
+## Contribuciones y soporte
+
+Este proyecto se ofrece tal cual para uso personal y público. Por el momento, no se aceptan contribuciones externas, propuestas de nuevas funciones ni solicitudes de soporte.
