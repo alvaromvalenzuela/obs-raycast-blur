@@ -25,3 +25,7 @@ Open Raycast and try a sample search while watching the OBS preview.
 Make a test recording with sample data. Open Raycast, change the query, and close it several times. Review the transitions frame by frame. The filter keeps the blur in place for about 150 ms after Raycast closes to cover delayed frames. Window detection and screen capture run independently, so some frames may show readable content, especially when the window opens or moves.
 
 The filter is designed for SDR display capture on 64-bit Windows. It tracks the on-screen bounds of visible `Raycast.exe` windows. How much the blur obscures depends on the size and contrast of the content.
+
+## Contributions and support
+
+This project is provided as-is for personal and public use. External contributions, feature requests and support inquiries are not currently accepted.
